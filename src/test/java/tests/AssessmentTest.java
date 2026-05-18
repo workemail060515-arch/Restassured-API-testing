@@ -42,7 +42,7 @@ public class AssessmentTest {
         Assert.assertEquals(response.getStatusCode(), 200);
         adminToken = response.jsonPath().getString("data.token");
         Assert.assertNotNull(adminToken);
-        System.out.println("✅ TEST 1 PASSED - Admin Token saved");
+        System.out.println(" TEST 1 PASSED - Admin Token saved");
     }
 
     @Test(priority = 2, dependsOnMethods = "test01_AdminLogin")
@@ -71,7 +71,7 @@ public class AssessmentTest {
         Assert.assertEquals(response.getStatusCode(), 201);
         newUserId = response.jsonPath().getString("data.id");
         Assert.assertNotNull(newUserId);
-        System.out.println("✅ TEST 2 PASSED - User ID: " + newUserId);
+        System.out.println("TEST 2 PASSED - User ID: " + newUserId);
     }
 
     @Test(priority = 3, dependsOnMethods = "test02_RegisterNewUser")
@@ -87,7 +87,7 @@ public class AssessmentTest {
                 .prettyPeek();
 
         Assert.assertEquals(response.getStatusCode(), 200);
-        System.out.println("✅ TEST 3 PASSED - User Approved");
+        System.out.println("TEST 3 PASSED - User Approved");
     }
 
     @Test(priority = 4, dependsOnMethods = "test03_ApproveNewUser")
@@ -106,7 +106,7 @@ public class AssessmentTest {
                 .prettyPeek();
 
         Assert.assertEquals(response.getStatusCode(), 200);
-        System.out.println("✅ TEST 4 PASSED - User is now Admin");
+        System.out.println(" TEST 4 PASSED - User is now Admin");
     }
 
     @Test(priority = 5, dependsOnMethods = "test04_MakeUserAdmin")
@@ -129,7 +129,7 @@ public class AssessmentTest {
         Assert.assertEquals(response.getStatusCode(), 200);
         newUserToken = response.jsonPath().getString("data.token");
         Assert.assertNotNull(newUserToken);
-        System.out.println("✅ TEST 5 PASSED - New User logged in!");
+        System.out.println("TEST 5 PASSED - New User logged in!");
     }
 
     @Test(priority = 6, dependsOnMethods = "test05_NewUserLogin")
@@ -146,7 +146,7 @@ public class AssessmentTest {
 
         Assert.assertEquals(response.getStatusCode(), 200);
         String role = response.jsonPath().getString("data.role");
-        System.out.println("✅ TEST 6 PASSED - User Role: " + role);
+        System.out.println("TEST 6 PASSED - User Role: " + role);
     }
 
     @Test(priority = 7, dependsOnMethods = "test06_VerifyUserIsAdmin")
@@ -167,7 +167,7 @@ public class AssessmentTest {
         int status = response.getStatusCode();
         Assert.assertTrue(status == 200 || status == 400,
                 "Expected 200 or 400 but got: " + status);
-        System.out.println("Group status: " + status + " (400 = already in group, thats ok!)");        System.out.println("✅ TEST 7 PASSED - User assigned to group");
+        System.out.println("Group status: " + status + " (400 = already in group, thats ok!)");        System.out.println(" TEST 7 PASSED - User assigned to group");
     }
 
     @Test(priority = 8, dependsOnMethods = "test07_AssignUserToGroup")
@@ -183,7 +183,7 @@ public class AssessmentTest {
                 .prettyPeek();
 
         Assert.assertEquals(response.getStatusCode(), 200);
-        System.out.println("✅ TEST 8 PASSED - User deleted!");
-        System.out.println("\n🎉 ALL 8 ASSESSMENT TESTS PASSED!");
+        System.out.println(" TEST 8 PASSED - User deleted!");
+        System.out.println("\n ALL 8 ASSESSMENT TESTS PASSED!");
     }
 }
