@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="RestAssuredAssessmentSuite" verbose="1">
+    <test name="Assessment API Tests">
+        <classes>
+            <class name="tests.AssessmentTest"/>
+            <class name="tests.UtilityTests"/>
+            <class name="tests.NegativeTests"/>
+            <class name="tests.UserRegistration"/>
+        </classes>
+    </test>
+</suite>
